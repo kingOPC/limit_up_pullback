@@ -1,0 +1,7 @@
+import os
+
+# Tushare Token (2000积分以上)
+TUSHARE_TOKEN = os.getenv("TUSHARE_TOKEN", "your_token_here")
+
+# 数据库连接 (PostgreSQL)
+DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://user:password@localhost:5432/stockdb")

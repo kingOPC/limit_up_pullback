@@ -1,0 +1,27 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: trader
+      POSTGRES_PASSWORD: trader123
+      POSTGRES_DB: stockdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  web:
+    build: .
+    ports:
+      - "5001:5001"
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgresql://trader:trader123@db:5432/stockdb
+      TUSHARE_TOKEN: ${TUSHARE_TOKEN}
+    volumes:
+      - ./config.py:/app/config.py:ro
+
+volumes:
+  pgdata:
